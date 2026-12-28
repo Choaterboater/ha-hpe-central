@@ -1,1 +1,5 @@
 pytest-homeassistant-custom-component
+# habluetooth 10 removed a function that the package above still patches, and
+# nothing there limits its version, so every test failed during setup.
+# Remove this line once the test package supports habluetooth 10.
+habluetooth<10

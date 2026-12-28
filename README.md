@@ -212,3 +212,9 @@ Mist integration; each integration carries its own copy so it installs on its ow
 pip install -r requirements_test.txt
 python -m pytest
 ```
+
+`requirements_test.txt` keeps `habluetooth` below 10 (fixed 2026-12-28). Version 10
+removed a function that `pytest-homeassistant-custom-component` 0.13.375 still
+patches, so every test stopped during setup and the weekly check went red. Remove
+the limit once the test package supports `habluetooth` 10. It is for the tests
+only: the integration does not use `habluetooth`.
